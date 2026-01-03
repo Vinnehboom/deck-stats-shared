@@ -1,0 +1,69 @@
+{
+  "name": "@deck-stats/shared",
+  "version": "0.1.0",
+  "description": "Shared types, hooks, and services for DeckStats TCG applications",
+  "author": "Vinnie",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "pokemon",
+    "tcg",
+    "deck",
+    "stats",
+    "react",
+    "hooks",
+    "typescript"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "lint": "eslint src --ext .ts,.tsx",
+    "type-check": "tsc --noEmit",
+    "prepublishOnly": "yarn build",
+    "clean": "rm -rf dist"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "^5.17.0",
+    "firebase": "^10.0.0",
+    "react": "^18.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.5"
+  },
+  "devDependencies": {
+    "@tanstack/react-query": "^5.17.14",
+    "@types/react": "^18.2.48",
+    "@typescript-eslint/eslint-plugin": "^6.18.1",
+    "@typescript-eslint/parser": "^6.18.1",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "firebase": "^10.7.2",
+    "prettier": "^3.1.1",
+    "react": "^18.2.0",
+    "tsup": "^8.0.1",
+    "typescript": "^5.3.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Vinnehboom/deck-stats-shared.git"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
